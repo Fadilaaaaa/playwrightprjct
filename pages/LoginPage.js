@@ -1,19 +1,29 @@
-export class LoginPage {
+// pages/LoginPage.js
+class LoginPage {
   constructor(page) {
     this.page = page;
-    this.username = 'input[name="username"]';
-    this.password = 'input[name="password"]';
-    this.loginButton = 'button[type="submit"]';
-    this.errorMessage = '.oxd-alert-content-text';
+
+    this.usernameInput = page.getByRole('textbox', { name: 'Masukan email atau username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Masukan kata kunci' });
+    this.loginButton = page.getByRole('button', { name: 'Masuk' });
+
+    // indikator login sukses (sesuaikan dengan app kamu)
+    this.dashboardIndicator = page.getByRole('link', { name: /MINI3/i });
   }
 
   async goto() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/');
+    await this.page.goto('https://mini3.gpos.id/');
   }
 
   async login(username, password) {
-    await this.page.type(this.username, username);
-    await this.page.type(this.password, password);
-    await this.page.click(this.loginButton);
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(password);
+    await this.loginButton.click();
+  }
+
+  getDashboardIndicator() {
+    return this.dashboardIndicator;
   }
 }
+
+module.exports = { LoginPage };
